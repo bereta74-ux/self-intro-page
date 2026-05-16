@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>자기소개 — AX 전문 개발자</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-elevated: #f5f5f7;
+      --bg-hover: #f5f5f7;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --separator: rgba(0, 0, 0, 0.08);
+      --border: #d2d2d7;
+      --link: #0066cc;
+      --link-hover: #0077ed;
+      --focus: #0071e3;
+      --chip-bg: #e8e8ed;
+      --chip-text: #1d1d1f;
+      --quote-bg: #f5f5f7;
+      --accent-soft: rgba(0, 113, 227, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Helvetica Neue", "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "맑은 고딕",
+        sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "Menlo", "Consolas", monospace;
+      --easing: cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 12px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.588;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      z-index: 999;
+      padding: 0.75rem 1rem;
+      background: var(--link);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 980px;
+    }
+    .skip:focus {
+      left: 1rem;
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    @media (min-width: 1024px) {
+      .page {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) minmax(0, 48rem);
+        gap: 1rem 4rem;
+        padding: 0 3rem 6rem;
+      }
+    }
+
+    /* —— Sidebar —— */
+    .sidebar {
+      padding: 3rem 0 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 6rem 0 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+    }
+
+    .brand h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand .tagline {
+      margin: 0 0 1rem;
+      max-width: 22rem;
+      font-size: 1.0588rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.4706;
+      letter-spacing: -0.01em;
+    }
+
+    .brand .meta {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8235rem;
+      font-weight: 400;
+      color: var(--text-tertiary);
+    }
+
+    .nav {
+      display: none;
+      margin-top: 2.75rem;
+    }
+
+    @media (min-width: 1024px) {
+      .nav {
+        display: block;
+      }
+    }
+
+    .nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav li {
+      margin-bottom: 0.65rem;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-tertiary);
+      transition: color 0.2s var(--easing);
+    }
+
+    .nav a::before {
+      content: "";
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--border);
+      transition: width 0.25s var(--easing), background 0.2s;
+    }
+
+    .nav a:hover,
+    .nav a.is-active {
+      color: var(--text);
+    }
+
+    .nav a:hover::before,
+    .nav a.is-active::before {
+      width: 3.5rem;
+      background: var(--text);
+    }
+
+    .social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (min-width: 1024px) {
+      .social {
+        margin-top: 0;
+      }
+    }
+
+    .social a {
+      display: flex;
+      color: var(--text-secondary);
+      transition: color 0.2s, transform 0.2s var(--easing);
+    }
+
+    .social a:hover {
+      color: var(--link);
+      transform: translateY(-1px);
+    }
+
+    .social svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: currentColor;
+    }
+
+    /* —— Main —— */
+    .main {
+      padding: 0 0 3rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .main {
+        padding: 6rem 0 3rem;
+      }
+    }
+
+    section {
+      margin-bottom: 5.5rem;
+      scroll-margin-top: 6rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      margin: 0 0 1.5rem;
+      padding: 0.65rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: linear-gradient(to bottom, var(--bg) 55%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 1024px) {
+      .section-title {
+        display: none;
+      }
+    }
+
+    .section-head {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 0 1.75rem;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    @media (min-width: 1024px) {
+      .section-head {
+        display: flex;
+      }
+
+      .section-head::after {
+        content: "";
+        flex: 1 1 auto;
+        height: 1px;
+        background: var(--separator);
+        min-width: 2rem;
+      }
+    }
+
+    .block {
+      position: relative;
+      padding-left: 0;
+      min-width: 0;
+    }
+
+    .prose {
+      margin: 0;
+      max-width: 38rem;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .prose a {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .prose a:hover {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    .prose p + p {
+      margin-top: 1rem;
+    }
+
+    /* Experience cards */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .exp-card {
+      position: relative;
+      display: grid;
+      gap: 0.35rem 0;
+      padding: 1.1rem 1rem 1.1rem 0;
+      margin: 0 -1rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: background 0.2s var(--easing), border-color 0.2s var(--easing),
+        box-shadow 0.2s var(--easing);
+    }
+
+    @media (min-width: 640px) {
+      .exp-card {
+        grid-template-columns: 8.5rem 1fr;
+        gap: 0.5rem 1.5rem;
+        padding: 1.15rem 1.25rem;
+      }
+    }
+
+    .exp-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--separator);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-dates {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8235rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .exp-body h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.0588rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: -0.015em;
+    }
+
+    .exp-body h3 span {
+      color: var(--text);
+    }
+
+    .exp-body p {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.588;
+      letter-spacing: -0.01em;
+    }
+
+    .exp-body p:last-of-type {
+      margin-bottom: 0.75rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      font-family: var(--font-sans);
+      font-size: 0.7059rem;
+      font-weight: 500;
+      color: var(--chip-text);
+      padding: 0.4rem 0.75rem;
+      background: var(--chip-bg);
+      border-radius: 980px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    /* Interests grid */
+    .split {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 560px) {
+      .split {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mini-card {
+      padding: 1.35rem 1.4rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius);
+      border: 1px solid var(--separator);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.7059rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    blockquote.quote {
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .quote-inner {
+      margin: 0;
+      padding: 1.65rem 1.5rem 1.65rem 1.35rem;
+      border-inline-start: 3px solid var(--accent-soft);
+      background: var(--quote-bg);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .quote-inner p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+    }
+
+    .quote-inner p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote-inner strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .mobile-nav a {
+      font-family: var(--font-sans);
+      font-size: 0.7647rem;
+      font-weight: 500;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .mobile-nav a:hover {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">본문으로 건너뛰기</a>
+
+  <div class="page">
+    <header class="sidebar">
+      <div>
+        <div class="brand">
+          <h1>AX 전문 개발자</h1>
+          <p class="tagline">대한민국 상위 1% 수준의 깊이로, 재무와 IT 인프라 사이에서 AX·AI 전환을 설계합니다.</p>
+          <p class="meta">삼성SDS · 서울</p>
+        </div>
+
+        <nav class="nav" aria-label="섹션">
+          <ul>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#experience">경력</a></li>
+            <li><a href="#life">라이프스타일</a></li>
+            <li><a href="#goals">바람</a></li>
+            <li><a href="#philosophy">철학</a></li>
+          </ul>
+        </nav>
+
+        <nav class="mobile-nav" aria-label="섹션 (모바일)">
+          <a href="#about">소개</a>
+          <a href="#experience">경력</a>
+          <a href="#life">라이프</a>
+          <a href="#goals">바람</a>
+          <a href="#philosophy">철학</a>
+        </nav>
+      </div>
+
+      <ul class="social" aria-label="연락 (링크를 본인 계정으로 바꿔 주세요)">
+        <li>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+        </li>
+        <li>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </li>
+        <li>
+          <a href="mailto:bereta74@gmail.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 4v16h24V4H0zm21.518 2L12 11.713 2.482 6h19.036zM2 18V7.183l10 8.104 10-8.104V18H2z"/></svg></a>
+        </li>
+      </ul>
+    </header>
+
+    <main class="main" id="main">
+      <section id="about" class="block">
+        <h2 class="section-title">소개</h2>
+        <h2 class="section-head">소개</h2>
+        <div class="prose">
+          <p>
+            서울 소재 <strong>컴퓨터공학과</strong>를 졸업했고, <strong>정통부 주최 공모전</strong>에서
+            대학부 <strong>2위</strong>로 입상했습니다.
+            <strong>삼성SDS</strong>에 재직 중이며, <strong>인프라 엔지니어</strong>를 거쳐 지금은
+            <strong>팀 재무</strong>를 맡고 있습니다.
+          </p>
+          <p>
+            저는 디테일 있는 시스템을 다루는 일과 사람들이 매일 쓰는 프로세스를 더 낫게 만드는 일에 에너지를 씁니다.
+            재무 도메인에 <strong>AX</strong>를 붙이고, 사내 <strong>AI 환경</strong>에서
+            <strong>AI 에이전트</strong>로 업무를 전환하는 현장에 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="experience" class="block">
+        <h2 class="section-title">경력</h2>
+        <h2 class="section-head">경력</h2>
+        <div class="exp-list">
+          <article class="exp-card">
+            <p class="exp-dates">현재</p>
+            <div class="exp-body">
+              <h3><span>팀 재무 · AX 전환</span> · 삼성SDS</h3>
+              <p>
+                팀 재무 업무에 AX를 적용하고, 회사 내 AI 환경을 활용해 AI 에이전트 기반으로
+                업무 방식을 바꾸는 작업을 진행 중입니다.
+              </p>
+              <ul class="chips">
+                <li>AX</li>
+                <li>AI Agent</li>
+                <li>재무</li>
+                <li>프로세스 혁신</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <p class="exp-dates">약 15년</p>
+            <div class="exp-body">
+              <h3><span>IT 인프라 · DBA · 클라우드</span></h3>
+              <p>
+                IT 인프라 엔지니어, DBA, 클라우드 엔지니어로 약 15년간 인프라와 데이터,
+                클라우드 운영의 기반을 쌓아 왔습니다.
+              </p>
+              <ul class="chips">
+                <li>Infra</li>
+                <li>Oracle / DBA</li>
+                <li>Cloud</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <p class="exp-dates">약 8년</p>
+            <div class="exp-body">
+              <h3><span>팀 재무 업무</span></h3>
+              <p>
+                이후 약 8년간 동일하게 팀 재무 업무를 담당하며 비즈니스와 숫자, 조직 운영의 교차점에서 일했습니다.
+              </p>
+              <ul class="chips">
+                <li>재무 운영</li>
+                <li>데이터 활용</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <p class="exp-dates">교육 · 수상</p>
+            <div class="exp-body">
+              <h3><span>컴퓨터공학과</span> · 공모전 입상</h3>
+              <p>
+                학부 시절부터 설계와 구현에 강한 흥미를 가져 왔고, 정통부 주최 공모전 대학부 2위로 그 결실을 확인했습니다.
+              </p>
+              <ul class="chips">
+                <li>Computer Science</li>
+                <li>Competition</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="life" class="block">
+        <h2 class="section-title">라이프스타일</h2>
+        <h2 class="section-head">라이프스타일</h2>
+        <div class="split">
+          <div class="mini-card">
+            <h4>좋아하는 것</h4>
+            <p>
+              콘솔 게임, 보드게임, 스키, 스카이다이빙, 수상 액티비티, 포토그래피,
+              그리고 유튜브로 새 기술을 익히는 시간.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>싫어하는 것</h4>
+            <p>같은 말의 반복. 진실하지 않은 대화.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="goals" class="block">
+        <h2 class="section-title">바람</h2>
+        <h2 class="section-head">바람</h2>
+        <div class="prose">
+          <p>
+            <strong>평생 쓰고도 못 쓸 돈 100억 이상</strong>을 모아 넉넉한 삶의 기반을 만들고 싶고,
+            <strong>사회 취약계층인 노인</strong>을 위한 <strong>충분한 기부</strong>를 이어갈 수 있으면 좋겠습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="philosophy" class="block">
+        <h2 class="section-title">철학</h2>
+        <h2 class="section-head">철학</h2>
+        <blockquote class="quote">
+          <div class="quote-inner">
+            <p>
+              하루가 물러갈 무렵이면 조용히 돌아봅니다. 오늘이라는 페이지를 마음에 놓고,
+              내 색깔로 잘 채워 넣었는지를…
+            </p>
+            <p>
+              언젠가 긴 여정을 접을 그날에 후회보다 따뜻한 기억이 더 많기를…
+            </p>
+            <p>
+              마지막 순간이 올 때, 내 하나뿐인 아들과 그의 손주들 이름을 하나씩 부르고 난 후에,
+              “<strong>난 이만큼은 생을 잘 살았어요. 수고 많았어요. 그리고 나의 따뜻한 아내, 정말 감사했어요.</strong>”
+              하고 말한 뒤, 평온하게 눈을 감고 싶습니다.
+            </p>
+          </div>
+        </blockquote>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.nav a[href^="#"]');
+      var sections = [];
+      links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ id: id, el: el, link: a });
+      });
+
+      function setActive() {
+        var scrollY = window.scrollY;
+        var activeId = sections[0] && sections[0].id;
+        for (var i = 0; i < sections.length; i++) {
+          var top = sections[i].el.getBoundingClientRect().top + scrollY - 140;
+          if (scrollY >= top) activeId = sections[i].id;
+        }
+        sections.forEach(function (s) {
+          s.link.classList.toggle("is-active", s.id === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", setActive, { passive: true });
+      setActive();
+    })();
+  </script>
+</body>
+</html>
